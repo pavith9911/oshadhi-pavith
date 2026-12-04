@@ -7,13 +7,17 @@
 <meta name="description" content="Oshadhi and Pavith invite you to celebrate their engagement on 15 January 2027 at Cocoloco Gardens.">
 <meta property="og:title" content="Oshadhi & Pavith are getting engaged">
 <meta property="og:description" content="Friday, 15th January 2027 · Cocoloco Gardens">
-<meta property="og:image" content="img/scene-pool.webp">
+<meta property="og:image" content="img/scene-pool.webp?v=8">
 <meta name="theme-color" content="#F4F1E7">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/canopy.webp">
-<link rel="preload" as="image" href="img/mscene-p1.webp" media="(max-width:899px)">
+<link rel="preload" as="image" href="img/paper-soft.webp?v=8">
+<link rel="preload" as="image" href="img/bow.webp?v=8">
+<link rel="preload" as="image" href="img/bird-left.webp?v=8">
+<link rel="preload" as="image" href="img/bird-right.webp?v=8">
+<link rel="preload" as="image" href="img/canopy.webp?v=8">
+<link rel="preload" as="image" href="img/mscene-p1.webp?v=8" media="(max-width:899px)">
 <style>
 /* VOICE: joyful, warm, garden morning.
    IDEA: a painted storybook card, framed in gold, that scrolls through four scenes at Cocoloco Gardens.
@@ -34,7 +38,7 @@ body:not(.opened){overflow:hidden;height:100%}
 a{color:inherit} button{font:inherit;color:inherit} img{display:block}
 :focus-visible{outline:2px solid var(--marigold);outline-offset:3px;border-radius:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-body::before{content:"";position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:var(--stage);background:#F4F1E7 url(img/paper-soft.webp) repeat;background-size:360px;box-shadow:0 0 70px -24px rgba(147,5,43,.28);z-index:0}
+body::before{content:"";position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:var(--stage);background:#F4F1E7 url(img/paper-soft.webp?v=8) repeat;background-size:360px;box-shadow:0 0 70px -24px rgba(147,5,43,.28);z-index:0}
 .fixed-col{position:fixed;left:50%;transform:translateX(-50%) translateZ(0);width:var(--stage);pointer-events:none}
 [hidden]{display:none!important}
 </style>
@@ -45,7 +49,7 @@ body::before{content:"";position:fixed;top:0;bottom:0;left:50%;transform:transla
 <style>
 .intro{position:fixed;inset:0;z-index:60;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .intro.gone{display:none}
-.door{position:absolute;top:0;bottom:0;width:50.5%;background:#F4F1E7 url(img/paper-soft.webp) repeat;background-size:360px;transition:transform 1s cubic-bezier(.65,0,.35,1);will-change:transform}
+.door{position:absolute;top:0;bottom:0;width:50.5%;background:#F4F1E7 url(img/paper-soft.webp?v=8) repeat;background-size:360px;transition:transform 1s cubic-bezier(.65,0,.35,1);will-change:transform}
 .door.l{left:0;box-shadow:inset -10px 0 18px -14px rgba(90,60,40,.35)}
 .door.r{right:0;box-shadow:inset 10px 0 18px -14px rgba(90,60,40,.35)}
 .intro.open .door.l{transform:translateX(-101%)}
@@ -71,7 +75,7 @@ body::before{content:"";position:fixed;top:0;bottom:0;left:50%;transform:transla
 .bird{width:min(14.5vw,66px)}
 .bow{width:min(29vw,120px)}
 .strap{width:3.5px;margin-left:-1.75px;bottom:auto;height:50%}
-.tag{position:absolute;left:50%;top:calc(50% + min(17vw,71px) * .2);transform:translateX(-50%) rotate(-3deg);transform-origin:50% 0;width:min(70vw,270px);text-align:center;padding:30px 16px 18px;background:#F7F3E8 url(img/paper-soft.webp);background-size:360px;border-radius:6px;box-shadow:0 8px 20px -10px rgba(90,60,40,.45);outline:1px solid rgba(184,145,63,.55);outline-offset:-6px}
+.tag{position:absolute;left:50%;top:calc(50% + min(17vw,71px) * .2);transform:translateX(-50%) rotate(-3deg);transform-origin:50% 0;width:min(70vw,270px);text-align:center;padding:30px 16px 18px;background:#F7F3E8 url(img/paper-soft.webp?v=8);background-size:360px;border-radius:6px;box-shadow:0 8px 20px -10px rgba(90,60,40,.45);outline:1px solid rgba(184,145,63,.55);outline-offset:-6px}
 .tag::before{content:"";position:absolute;left:50%;top:10px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#F4F1E7;box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
 .tag .k{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--soft)}
 .tag .n{font-family:var(--script);color:var(--burgundy);font-size:34px;line-height:1.15;margin:4px 0}
@@ -89,9 +93,9 @@ body::before{content:"";position:fixed;top:0;bottom:0;left:50%;transform:transla
     <p class="n">Oshadhi &amp; Pavith</p>
     <p class="d">15 · 01 · 2027</p>
   </div>
-  <img class="bow" id="bow" src="img/bow.webp" alt="">
-  <div class="bird l" id="birdL"><img src="img/bird-left.webp" alt=""></div>
-  <div class="bird r" id="birdR"><img src="img/bird-right.webp" alt=""></div>
+  <img class="bow" id="bow" src="img/bow.webp?v=8" alt="">
+  <div class="bird l" id="birdL"><img src="img/bird-left.webp?v=8" alt=""></div>
+  <div class="bird r" id="birdR"><img src="img/bird-right.webp?v=8" alt=""></div>
   <p class="hint">Tap to open</p>
 </div>
 
@@ -143,7 +147,7 @@ body::before{content:"";position:fixed;top:0;bottom:0;left:50%;transform:transla
 @keyframes sway{0%,100%{rotate:0deg}25%{rotate:2deg}75%{rotate:-2deg}}
 @keyframes glow{0%,100%{opacity:1}50%{opacity:.82}}
 </style>
-<div class="fixed-col canopy" aria-hidden="true"><picture><source media="(min-width:900px)" srcset="img/canopy-wide3.webp"><img src="img/canopy.webp" alt=""></picture></div>
+<div class="fixed-col canopy" aria-hidden="true"><picture><source media="(min-width:900px)" srcset="img/canopy-wide3.webp?v=8"><img src="img/canopy.webp?v=8" alt=""></picture></div>
 <div class="fixed-col hang" id="hang" aria-hidden="true"></div>
 
 <div class="framebox">
@@ -221,7 +225,7 @@ body.opened .p1 .copy>*:nth-child(n+8){animation-delay:1.05s}
     <p class="place">Cocoloco Gardens</p>
     <p class="locality">Kahathuduwa</p>
   </div>
-  <div class="scene"><picture><source media="(min-width:900px)" srcset="img/pano-p1.webp"><img decoding="async" src="img/mscene-p1.webp" width="1100" height="712" alt="Poolside garden at Cocoloco Gardens with palms and a flower-filled tea table"></picture></div>
+  <div class="scene"><picture><source media="(min-width:900px)" srcset="img/pano-p1.webp?v=8"><img decoding="async" src="img/mscene-p1.webp?v=8" width="1100" height="712" alt="Poolside garden at Cocoloco Gardens with palms and a flower-filled tea table"></picture></div>
 </section>
 
 <!-- ================= PAGE 2 ================= -->
@@ -259,7 +263,7 @@ body.opened .p1 .copy>*:nth-child(n+8){animation-delay:1.05s}
       <a class="btn solid" href="https://www.google.com/travel/hotels/s/DBTpx8AG9Bekq34E7" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Get directions</a>
     </div>
   </div></div>
-  <div class="scene"><picture><source media="(min-width:900px)" srcset="img/pano-p2.webp"><img decoding="async" src="img/mscene-p2.webp" width="1100" height="721" alt="Long dining tables with wooden chairs under the mango trees at Cocoloco Gardens"></picture></div>
+  <div class="scene"><picture><source media="(min-width:900px)" srcset="img/pano-p2.webp?v=8"><img decoding="async" src="img/mscene-p2.webp?v=8" width="1100" height="721" alt="Long dining tables with wooden chairs under the mango trees at Cocoloco Gardens"></picture></div>
 </section>
 
 <!-- ================= PAGE 3 ================= -->
@@ -286,7 +290,7 @@ body.opened .p1 .copy>*:nth-child(n+8){animation-delay:1.05s}
       <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M7 3v7a2 2 0 0 0 2 2v9M5 3v5M9 3v5M11 3v7a2 2 0 0 1-2 2"/><path d="M17 21V3c-2.2 1.4-3 4-3 7v3h3"/></svg></span><div><time>12:00 PM</time><h3>Lunch</h3></div></li>
     </ol>
   </div>
-  <div class="scene"><picture><source media="(min-width:900px)" srcset="img/pano-p3.webp"><img decoding="async" src="img/mscene-p3.webp" width="1100" height="717" alt="Floral photo backdrop with cream panels and candles"></picture></div>
+  <div class="scene"><picture><source media="(min-width:900px)" srcset="img/pano-p3.webp?v=8"><img decoding="async" src="img/mscene-p3.webp?v=8" width="1100" height="717" alt="Floral photo backdrop with cream panels and candles"></picture></div>
 </section>
 
 <!-- ================= PAGE 4 ================= -->
@@ -344,6 +348,16 @@ body{font-weight:600}
   .contacts{gap:8px}
   h2.script{font-size:clamp(40px,11vw,50px)}
 }
+
+/* smoothness: fewer graphics layers, pause decoration motion while scrolling or in the background */
+html{touch-action:manipulation}
+a,button,.intro{-webkit-tap-highlight-color:transparent}
+.drop,.swing{will-change:auto}
+.set.on .drop,.set.on .swing{will-change:transform}
+.page:not(.live) .psky{visibility:hidden}
+.page:not(.live) .bfly,.page:not(.live) .petal{will-change:auto}
+html.scrolling .psky *,html.scrolling .set.on .swing,html.scrolling .set.on .swing *{animation-play-state:paused!important}
+html.bg *,html.bg *::before,html.bg *::after{animation-play-state:paused!important}
 </style>
 <section class="page" id="rsvp" data-drops="p4">
   <div class="copy two"><div class="half">
@@ -373,7 +387,7 @@ body{font-weight:600}
         <a class="wa" href="https://wa.me/94773059606" target="_blank" rel="noopener" aria-label="WhatsApp Pavith"><svg viewBox="0 0 24 24"><use href="#waP"/></svg></a></div>
     </div>
   </div></div>
-  <div class="scene"><picture><source media="(min-width:900px)" srcset="img/pano-p4.webp"><img decoding="async" src="img/mscene-p4.webp" width="1100" height="721" alt="Long dining tables with wooden chairs under the mango trees at Cocoloco Gardens"></picture></div>
+  <div class="scene"><picture><source media="(min-width:900px)" srcset="img/pano-p4.webp?v=8"><img decoding="async" src="img/mscene-p4.webp?v=8" width="1100" height="721" alt="Long dining tables with wooden chairs under the mango trees at Cocoloco Gardens"></picture></div>
 </section>
 </main>
 </div>
@@ -383,7 +397,7 @@ body{font-weight:600}
   <span class="bars"><i></i><i></i><i></i></span>
   <svg class="note" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13a3 3 0 1 1-2-2.8V7.3L11 8.6V18a3 3 0 1 1-2-2.8z"/></svg>
 </button>
-<audio id="song" src="song.mp3" preload="auto" loop></audio>
+<audio id="song" src="song.mp3?v=8" preload="none" loop></audio>
 
 <script>
 (function(){
@@ -402,9 +416,9 @@ const scroller = document.getElementById("scroller");
 safe("frames", () => document.querySelectorAll(".page").forEach((pg, k) => {
   const bf = [["bf-raspberry","b1"],["bf-marigold","b2"],["bf-sage","b3"]];
   const side = i => (i % 2 ? 2 + (i * 7) % 13 : 85 + (i * 5) % 13);
-  let s = bf.filter((_, i) => i !== k % 3).map(([img, c]) => `<div class="bfly ${c}"><img src="img/${img}.webp" alt=""></div>`).join("");
+  let s = bf.filter((_, i) => i !== k % 3).map(([img, c]) => `<div class="bfly ${c}"><img src="img/${img}.webp?v=8" alt=""></div>`).join("");
   for(let i=0;i<5;i++){ const j = i + k*5, x = side(j);
-    s += `<img class="petal" src="img/petal-${j%7}.webp" alt="" style="left:${x}%;--dx:${(j%2?1:-1)*(30+i*9)}px;--rot:${(j%2?1:-1)*(300+i*40)}deg;animation-duration:${12+i*1.8}s;animation-delay:${-j*2.3}s;width:${12+(j%3)*4}px">`; }
+    s += `<img class="petal" src="img/petal-${j%7}.webp?v=8" alt="" style="left:${x}%;--dx:${(j%2?1:-1)*(30+i*9)}px;--rot:${(j%2?1:-1)*(300+i*40)}deg;animation-duration:${12+i*1.8}s;animation-delay:${-j*2.3}s;width:${12+(j%3)*4}px">`; }
   pg.insertAdjacentHTML("afterbegin", `<div class="psky" aria-hidden="true">${s}</div><div class="pframe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>`);
 }));
 
@@ -420,9 +434,9 @@ const DROPS = {
 const LIGHTS = {p2:1, p4:1};
 const LCOUNT = innerWidth >= 900 ? Math.ceil(innerWidth / 720) + 1 : 1;
 const hang = document.getElementById("hang");
-safe("drops", () => hang.innerHTML = Object.entries(DROPS).map(([key, set]) => `<div class="set" data-set="${key}">${LIGHTS[key] ? `<div class="lights">${'<img src="img/string-lights.webp" alt="">'.repeat(LCOUNT)}</div>` : ""}${
+safe("drops", () => hang.innerHTML = Object.entries(DROPS).map(([key, set]) => `<div class="set" data-set="${key}">${LIGHTS[key] ? `<div class="lights">${'<img src="img/string-lights.webp?v=8" alt="">'.repeat(LCOUNT)}</div>` : ""}${
   set.map(([x, img, w0, b0, d, sw, g]) => { const HS = innerWidth >= 900 ? 1.3 : 1, w = Math.round(w0 * HS), bottom = Math.round(b0 * HS); const h = Math.round(w * (RATIO[img] || 1)); const len = Math.max(20, bottom - h);
-    return `<div class="drop${g ? " glowy" : ""}" data-x="${x}" data-w="${w}" data-b="${bottom}" data-r="${RATIO[img] || 1}" style="left:${x}%;--d:${d}s;--sw:${sw}s;--gw:${(2.2 + (x % 7) * .25).toFixed(2)}s"><div class="swing"><i class="cord" style="--len:${len}px"></i><img src="img/${img}.webp" alt="" style="width:${w}px"></div></div>`; }).join("")}</div>`).join(""));
+    return `<div class="drop${g ? " glowy" : ""}" data-x="${x}" data-w="${w}" data-b="${bottom}" data-r="${RATIO[img] || 1}" style="left:${x}%;--d:${d}s;--sw:${sw}s;--gw:${(2.2 + (x % 7) * .25).toFixed(2)}s"><div class="swing"><i class="cord" style="--len:${len}px"></i><img src="img/${img}.webp?v=8" alt="" style="width:${w}px"></div></div>`; }).join("")}</div>`).join(""));
 const pages = [...document.querySelectorAll(".page")];
 let activeSet = null;
 const setActive = () => {
@@ -484,6 +498,30 @@ fitAll();
 let fitT; addEventListener("resize", () => { clearTimeout(fitT); fitT = setTimeout(fitAll, 150); });
 document.fonts && document.fonts.ready.then(fitAll);
 safe("live", () => { const lio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("live", e.isIntersecting)), {rootMargin:"60px 0px"}); pages.forEach(p => lio.observe(p)); });
+
+/* ---------- smoothness helpers ---------- */
+safe("smooth", () => {
+  const root = document.documentElement; let scT;
+  addEventListener("scroll", () => { if(!root.classList.contains("scrolling")) root.classList.add("scrolling"); clearTimeout(scT); scT = setTimeout(() => root.classList.remove("scrolling"), 160); }, {passive:true});
+  document.addEventListener("visibilitychange", () => root.classList.toggle("bg", document.hidden));
+  addEventListener("load", () => setTimeout(() => { const a = document.getElementById("song"); if(a && a.preload === "none") a.preload = "auto"; }, 1500));
+  // mouse wheel / trackpad / keyboard: one gentle step per page (touch scrolling is left to the phone)
+  const nearest = () => { let k = 0, best = 1e9; pages.forEach((p, i) => { const d = Math.abs(p.getBoundingClientRect().top); if(d < best){ best = d; k = i; } }); return k; };
+  let lock = 0, acc = 0, accT;
+  const go = dir => { const now = performance.now(); if(now < lock) return; const k = Math.max(0, Math.min(pages.length - 1, nearest() + dir)); if(k === nearest()) return; lock = now + 800; scrollTo({top: pages[k].offsetTop - parseFloat(getComputedStyle(pages[k]).marginTop), behavior: "smooth"}); };
+  addEventListener("wheel", e => {
+    if(!document.body.classList.contains("opened") || e.ctrlKey) return;
+    e.preventDefault(); clearTimeout(accT); accT = setTimeout(() => acc = 0, 220);
+    if(performance.now() < lock) return;
+    acc += e.deltaY; if(Math.abs(acc) < 24) return;
+    const d = acc > 0 ? 1 : -1; acc = 0; go(d);
+  }, {passive:false});
+  addEventListener("keydown", e => {
+    if(!document.body.classList.contains("opened") || /^(INPUT|TEXTAREA|BUTTON|A)$/.test((e.target||{}).tagName || "")) return;
+    if(["ArrowDown","PageDown"," "].includes(e.key)){ e.preventDefault(); go(1); }
+    if(["ArrowUp","PageUp"].includes(e.key)){ e.preventDefault(); go(-1); }
+  });
+});
 
 /* ---------- personalisation from the link ---------- */
 const qs = new URLSearchParams(location.search);
@@ -556,7 +594,7 @@ const tick = () => { let d = Math.max(0, target - Date.now());
   const days = Math.floor(d/864e5); d -= days*864e5; const h = Math.floor(d/36e5); d -= h*36e5; const m = Math.floor(d/6e4); d -= m*6e4;
   document.getElementById("cd-d").textContent = pad(days); document.getElementById("cd-h").textContent = pad(h);
   document.getElementById("cd-m").textContent = pad(m); document.getElementById("cd-s").textContent = pad(Math.floor(d/1e3)); };
-tick(); setInterval(tick, 1000);
+tick(); setInterval(() => { if(!document.hidden) tick(); }, 1000);
 });
 
 /* ---------- save the date ---------- */
