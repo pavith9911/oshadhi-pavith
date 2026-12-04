@@ -357,7 +357,8 @@ body.opened .p1 .copy>*:nth-child(n+8){animation-delay:1.05s}
 <audio id="song" src="song.mp3" preload="auto" loop></audio>
 
 <script>
-{
+(function(){
+"use strict";
 /* ---------- safety net: one broken part never stops the rest (and shows what broke) ---------- */
 const report = (where, e) => { try {
   let b = document.getElementById("errbox");
@@ -560,7 +561,7 @@ document.querySelectorAll("#choice2 .btn").forEach(btn => btn.addEventListener("
   finally { btn.disabled = false; btn.textContent = label; }
 }));
 });
-}
+})();
 </script>
 </body>
 </html>
