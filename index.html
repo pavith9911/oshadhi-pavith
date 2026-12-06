@@ -157,6 +157,7 @@ body::before{content:"";position:fixed;top:0;bottom:0;left:50%;transform:transla
 <style>
 .page{height:calc(var(--vh,100svh) - var(--inset) * 2);margin:var(--inset);position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(var(--canopy) + 8px) 0 0;overflow:hidden;border-radius:2px;scroll-snap-align:start;scroll-snap-stop:always;scroll-margin-top:var(--inset)}
 html:has(body.opened){scroll-snap-type:y mandatory}
+html.jspaging,html.jspaging:has(body.opened){scroll-snap-type:none;overscroll-behavior:none}
 .page + .page{margin-top:calc(var(--inset) * 2)}
 .copy{width:100%;max-width:400px;padding:0 34px;position:relative;z-index:4;flex:none;margin:auto 0}
 .scene{flex:none;height:30%;width:100%;position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:center}
@@ -217,13 +218,16 @@ body.opened .p1 .copy>*:nth-child(n+8){animation-delay:1.05s}
     <h1 class="names">Oshadhi <span class="amp">&amp;</span> Pavith</h1>
     <p class="cap gold">15<sup style="font-size:.6em">th</sup> January 2027</p>
     <div class="rule">◇</div>
+    <div class="p1two"><div class="half">
     <p class="dear">Dear<b id="guestName">Family &amp; Friends</b></p>
     <p class="req">We request the pleasure of your company at our engagement</p>
+    </div><div class="half">
     <div class="date-block"><span class="s">Friday</span><span class="d">15</span><span class="s">January<br>2027</span></div>
     <p style="margin-top:10px;font-size:18px">8.15 am onwards</p>
     <p class="it" style="margin-top:6px;font-size:17px">at</p>
     <p class="place">Cocoloco Gardens</p>
     <p class="locality">Kahathuduwa</p>
+    </div></div>
   </div>
   <div class="scene"><picture><source media="(min-width:900px)" srcset="img/pano-p1.webp?v=8"><img decoding="async" src="img/mscene-p1.webp?v=8" width="1100" height="712" alt="Poolside garden at Cocoloco Gardens with palms and a flower-filled tea table"></picture></div>
 </section>
@@ -358,6 +362,28 @@ a,button,.intro{-webkit-tap-highlight-color:transparent}
 .page:not(.live) .bfly,.page:not(.live) .petal{will-change:auto}
 html.scrolling .psky *,html.scrolling .set.on .swing,html.scrolling .set.on .swing *{animation-play-state:paused!important}
 html.bg *,html.bg *::before,html.bg *::after{animation-play-state:paused!important}
+
+/* web: programme in two columns */
+@media (min-width:900px){
+  .timeline{display:grid;grid-template-columns:auto auto;grid-template-rows:repeat(3,auto);grid-auto-flow:column;column-gap:64px;justify-content:center;max-width:none}
+  #programme .copy{max-width:760px}
+  /* short laptop screens: show the lower part of the canopy so the text keeps its size */
+  :root{--canopy:min(calc(100vw * .129), 21vh)}
+  .canopy{height:var(--canopy);overflow:hidden}
+  .canopy img{position:absolute;left:0;bottom:0}
+  #programme .timeline{zoom:1.22}
+  .timeline::before{display:none}
+  .timeline li:not(:nth-child(3n))::after{content:"";position:absolute;left:21px;top:calc(50% + 22px);height:calc(100% - 44px);width:1px;background:var(--gold);opacity:.6}
+}
+
+.p1two{display:contents}
+@media (min-width:900px){
+  .p1 .copy{max-width:900px}
+  .p1two{display:grid;grid-template-columns:1fr 1fr;align-items:center;margin-top:6px}
+  .p1two .half{display:block;padding:0 34px}
+  .p1two .half + .half{border-left:1px solid rgba(184,145,63,.45)}
+  .p1two .half + .half > .date-block{margin-top:0}
+}
 </style>
 <section class="page" id="rsvp" data-drops="p4">
   <div class="copy two"><div class="half">
@@ -447,8 +473,7 @@ const setActive = () => {
   activeSet = key;
   hang.querySelectorAll(".set").forEach(s => s.classList.toggle("on", s.dataset.set === key));
 };
-safe("pages", () => { let actT; const pio = new IntersectionObserver(() => { clearTimeout(actT); actT = setTimeout(setActive, 140); }, {rootMargin:"-45% 0px -54% 0px"}); pages.forEach(p => pio.observe(p)); });
-addEventListener("scroll", () => safe("active", setActive), {passive:true});
+safe("pages", () => { let actT; const pio = new IntersectionObserver(() => { if(document.documentElement.classList.contains("scrolling") || window.__paging) return; clearTimeout(actT); actT = setTimeout(setActive, 140); }, {rootMargin:"-45% 0px -54% 0px"}); pages.forEach(p => pio.observe(p)); });
 function fitPages(){
   const desk = innerWidth >= 900;
   document.documentElement.style.setProperty("--vh", innerHeight + "px");
@@ -457,8 +482,14 @@ function fitPages(){
     copy.style.zoom = 1;
     const room = pg.clientHeight - parseFloat(getComputedStyle(pg).paddingTop) - pg.querySelector(".scene").offsetHeight - (desk ? 40 : 28);
     const need = copy.scrollHeight;
-    if(need > room) copy.style.zoom = Math.max(desk ? .6 : .62, room / need).toFixed(3);
+    if(!desk && need > room) copy.style.zoom = Math.max(.62, room / need).toFixed(3);
+    pg._fit = room / need;
   });
+  // web: one shared text size for every page, as large as the fullest page allows
+  if(desk){
+    const z = Math.max(.6, Math.min(1.4, Math.min(...pages.map(pg => pg._fit || 1)) * .94));
+    pages.forEach(pg => { const c = pg.querySelector(".copy"); if(c) c.style.zoom = z.toFixed(3); });
+  }
 }
 /* keep hanging items clear of the text: any item that would touch a line of text gets a shorter cord */
 function textRects(pg){
@@ -502,7 +533,7 @@ safe("live", () => { const lio = new IntersectionObserver(es => es.forEach(e => 
 /* ---------- smoothness helpers ---------- */
 safe("smooth", () => {
   const root = document.documentElement; let scT;
-  addEventListener("scroll", () => { if(!root.classList.contains("scrolling")) root.classList.add("scrolling"); clearTimeout(scT); scT = setTimeout(() => root.classList.remove("scrolling"), 160); }, {passive:true});
+  addEventListener("scroll", () => { if(!root.classList.contains("scrolling")) root.classList.add("scrolling"); clearTimeout(scT); scT = setTimeout(() => { root.classList.remove("scrolling"); if(!window.__paging) safe("active", setActive); }, 160); }, {passive:true});
   document.addEventListener("visibilitychange", () => root.classList.toggle("bg", document.hidden));
   addEventListener("load", () => setTimeout(() => { const a = document.getElementById("song"); if(a && a.preload === "none") a.preload = "auto"; }, 1500));
   // mouse wheel / trackpad / keyboard: one gentle step per page (touch scrolling is left to the phone)
@@ -521,6 +552,67 @@ safe("smooth", () => {
     if(["ArrowDown","PageDown"," "].includes(e.key)){ e.preventDefault(); go(1); }
     if(["ArrowUp","PageUp"].includes(e.key)){ e.preventDefault(); go(-1); }
   });
+});
+
+/* ---------- touch paging: the page follows the finger, then glides to the next page at the finger's own speed ---------- */
+safe("touchpaging", () => {
+  if(!("ontouchstart" in window) || !matchMedia("(pointer:coarse)").matches) return;
+  const root = document.documentElement; root.classList.add("jspaging");
+  const topOf = k => pages[k].offsetTop - parseFloat(getComputedStyle(pages[k]).marginTop);
+  const maxY = () => document.documentElement.scrollHeight - innerHeight;
+  const nearest = () => { let k = 0, b = 1e9; pages.forEach((p, i) => { const d = Math.abs(topOf(i) - scrollY); if(d < b){ b = d; k = i; } }); return k; };
+  let anim = 0, startY = 0, startScroll = 0, startPage = 0, dragging = false, moved = false, samples = [];
+  const stopAnim = () => { if(anim){ cancelAnimationFrame(anim); anim = 0; } };
+  const glide = (to, v0) => {                      // v0 in px/ms, direction of travel
+    stopAnim(); window.__paging = true;
+    const from = scrollY, d = to - from;
+    if(Math.abs(d) < 1){ scrollTo(0, to); window.__paging = false; safe("active", setActive); return; }
+    if(Math.sign(v0) !== Math.sign(d)) v0 = 0;
+    let T = Math.abs(v0) > .05 ? 2.4 * Math.abs(d) / Math.abs(v0) : 520;
+    T = Math.max(360, Math.min(680, T));
+    let m0 = v0 * T / d; m0 = Math.max(0, Math.min(2.4, m0));   // keeps the start speed, never overshoots
+    const t0 = performance.now();
+    const step = now => {
+      const s = Math.min(1, (now - t0) / T);
+      const h = (s*s*s - 2*s*s + s) * m0 + (-2*s*s*s + 3*s*s);   // cubic Hermite, ends at rest
+      scrollTo(0, from + d * h);
+      if(s < 1) anim = requestAnimationFrame(step);
+      else { anim = 0; window.__paging = false; safe("active", setActive); }
+    };
+    anim = requestAnimationFrame(step);
+  };
+  document.addEventListener("touchstart", e => {
+    if(!document.body.classList.contains("opened") || e.touches.length > 1) return;
+    stopAnim(); dragging = true; moved = false;
+    startY = e.touches[0].clientY; startScroll = scrollY; startPage = nearest();
+    samples = [[performance.now(), startY]];
+  }, {passive:true});
+  document.addEventListener("touchmove", e => {
+    if(!dragging) return;
+    const y = e.touches[0].clientY, dy = startY - y;
+    if(!moved && Math.abs(dy) < 4) return;
+    moved = true; e.preventDefault(); window.__paging = true;
+    let target = startScroll + dy;
+    if(target < 0) target = target * .35;                       // soft edges
+    if(target > maxY()) target = maxY() + (target - maxY()) * .35;
+    scrollTo(0, Math.max(0, Math.min(maxY(), target)));
+    samples.push([performance.now(), y]); if(samples.length > 6) samples.shift();
+  }, {passive:false});
+  const end = () => {
+    if(!dragging) return; dragging = false;
+    if(!moved){ window.__paging = false; return; }
+    const now = performance.now(), last = samples[samples.length - 1];
+    const rec = samples.filter(sm => last[0] - sm[0] < 120);
+    let v = 0; if(rec.length > 1 && now - last[0] < 140){ const a = rec[0]; v = (a[1] - last[1]) / Math.max(8, last[0] - a[0]); }
+    const dist = scrollY - topOf(startPage);
+    let k = startPage;
+    if(Math.abs(dist) > innerHeight * .11 || Math.abs(v) > .35) k = startPage + ((Math.abs(v) > .35 ? v : dist) > 0 ? 1 : -1);
+    k = Math.max(0, Math.min(pages.length - 1, k));
+    glide(topOf(k), v);
+  };
+  document.addEventListener("touchend", end, {passive:true});
+  document.addEventListener("touchcancel", end, {passive:true});
+  addEventListener("resize", () => { if(!dragging && !anim) scrollTo(0, topOf(nearest())); });
 });
 
 /* ---------- personalisation from the link ---------- */
