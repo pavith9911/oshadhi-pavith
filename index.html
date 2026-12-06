@@ -433,7 +433,7 @@ const report = (where, e) => { try { console.warn(where, e); } catch(_){} };
 const safe = (where, fn) => { try { return fn(); } catch(e) { report(where, e); } };
 addEventListener("error", ev => report("page", {message: ev.message + " (line " + ev.lineno + ")"}));
 /* ======================= SETTINGS ======================= */
-const RSVP_URL = "";   // paste the Apps Script Web App URL here (ends with /exec)
+const RSVP_URL = "https://script.google.com/macros/s/AKfycbz7ypT69AlJvyIl3SIDoybKpsfTVjKltwiBmmMlLbor2Y00X-ruQgQtYNwXOVyn7vv3mA/exec";   // paste the Apps Script Web App URL here (ends with /exec)
 const EVENT_START = "2027-01-15T09:00:00+05:30";
 /* ======================================================== */
 const scroller = document.getElementById("scroller");
