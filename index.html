@@ -227,7 +227,7 @@ body.opened .p1 .copy>*:nth-child(n+8){animation-delay:1.05s}
     <div class="rule">◇</div>
     <div class="p1two"><div class="half">
     <p class="dear">Dear<b id="guestName">Family &amp; Friends</b></p>
-    <p class="req">We request the pleasure of your company at our engagement</p>
+    <p class="req">We would love for you to join us as we celebrate our engagement</p>
     </div><div class="half">
     <div class="date-block"><span class="s">Friday</span><span class="d">15</span><span class="s">January<br>2027</span></div>
     <p style="margin-top:10px;font-size:18px">8.30 am onwards</p>
@@ -299,6 +299,7 @@ body.opened .p1 .copy>*:nth-child(n+8){animation-delay:1.05s}
       <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10h11v4.5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M15.5 11.5h1.3a2.3 2.3 0 0 1 0 4.6h-1.8"/><path d="M3.5 21h14"/><path d="M8 4.5c-.8.9.8 1.8 0 3M11.5 4.5c-.8.9.8 1.8 0 3"/></svg></span><div><time>10:30 AM</time><h3>Tea Table</h3></div></li>
       <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg></span><div><time>11:15 AM</time><h3>Couple &amp; Family Photos</h3></div></li>
       <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M7 3v7a2 2 0 0 0 2 2v9M5 3v5M9 3v5M11 3v7a2 2 0 0 1-2 2"/><path d="M17 21V3c-2.2 1.4-3 4-3 7v3h3"/></svg></span><div><time>12:30 PM</time><h3>Lunch</h3></div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.6 12 20 12 20z"/></svg></span><div><time>02:00 PM</time><h3>End of Ceremony</h3></div></li>
     </ol>
   </div>
   <div class="scene"><picture><source media="(min-width:900px)" srcset="img/pano-p3.webp?v=8"><img decoding="async" src="img/mscene-p3.webp?v=8" width="1100" height="717" alt="Floral photo backdrop with cream panels and candles"></picture></div>
@@ -372,7 +373,7 @@ html.bg *,html.bg *::before,html.bg *::after{animation-play-state:paused!importa
 
 /* web: programme in two columns */
 @media (min-width:900px){
-  .timeline{display:grid;grid-template-columns:auto auto;grid-template-rows:repeat(3,auto);grid-auto-flow:column;column-gap:64px;justify-content:center;max-width:none}
+  .timeline{display:grid;grid-template-columns:auto auto;grid-template-rows:repeat(4,auto);grid-auto-flow:column;column-gap:64px;justify-content:center;max-width:none}
   #programme .copy{max-width:760px}
   /* short laptop screens: show the lower part of the canopy so the text keeps its size */
   :root{--canopy:min(calc(100vw * .129), 21vh)}
@@ -381,7 +382,7 @@ html.bg *,html.bg *::before,html.bg *::after{animation-play-state:paused!importa
   #programme .timeline{zoom:1.22}
   #programme .timeline h3{white-space:nowrap}
   .timeline::before{display:none}
-  .timeline li:not(:nth-child(3n))::after{content:"";position:absolute;left:21px;top:calc(50% + 22px);height:calc(100% - 44px);width:1px;background:var(--gold);opacity:.6}
+  .timeline li:not(:nth-child(4n)):not(:last-child)::after{content:"";position:absolute;left:21px;top:calc(50% + 22px);height:calc(100% - 44px);width:1px;background:var(--gold);opacity:.6}
 }
 
 .p1two{display:contents}
@@ -506,7 +507,7 @@ function textRects(pg){
   const tw = document.createTreeWalker(pg.querySelector(".copy"), NodeFilter.SHOW_TEXT);
   const rg = document.createRange();
   while(tw.nextNode()){ if(!tw.currentNode.nodeValue.trim()) continue; rg.selectNodeContents(tw.currentNode); Array.prototype.forEach.call(rg.getClientRects(), add); }
-  pg.querySelectorAll(".copy .btn, .copy .contact, .copy .countdown > div, .copy svg").forEach(e => { if(e.offsetParent) add(e.getBoundingClientRect()); });
+  pg.querySelectorAll(".copy .btn, .copy .contact, .copy .countdown > div, .copy svg, .copy .timeline .ic").forEach(e => { if(e.offsetParent) add(e.getBoundingClientRect()); });
   return out;
 }
 function fitDrops(){
@@ -703,10 +704,10 @@ const saveBtn = document.getElementById("saveDate"), calMenu = document.getEleme
 saveBtn.addEventListener("click", () => { const open = calMenu.hidden; calMenu.hidden = !open; saveBtn.setAttribute("aria-expanded", String(open)); });
 const calTitle = "Oshadhi & Pavith's engagement", calDetails = "Guests arrive from 8.30 am. Registration at 9.27 am, ring exchange at 10.00 am.";
 document.getElementById("gcal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(calTitle)
-  + "&dates=20270115T030000Z/20270115T080000Z&details=" + encodeURIComponent(calDetails) + "&location=" + encodeURIComponent("Cocoloco Gardens");
+  + "&dates=20270115T030000Z/20270115T083000Z&details=" + encodeURIComponent(calDetails) + "&location=" + encodeURIComponent("Cocoloco Gardens");
 document.getElementById("ics").addEventListener("click", () => {
   const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//OP//Engagement//EN","BEGIN:VEVENT","UID:op-engagement-20270115@invite","DTSTAMP:20261203T000000Z",
-    "DTSTART:20270115T030000Z","DTEND:20270115T080000Z","SUMMARY:"+calTitle,"LOCATION:Cocoloco Gardens","DESCRIPTION:"+calDetails,
+    "DTSTART:20270115T030000Z","DTEND:20270115T083000Z","SUMMARY:"+calTitle,"LOCATION:Cocoloco Gardens","DESCRIPTION:"+calDetails,
     "BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:Engagement tomorrow","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], {type:"text/calendar"})); a.download = "Oshadhi-Pavith-engagement.ics"; a.click();
 });
